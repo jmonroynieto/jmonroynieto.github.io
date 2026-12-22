@@ -9,9 +9,10 @@
 <link rel="preload" href="calistoga.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Calistoga; src: url(calistoga.woff2) format("woff2"); font-display: swap; }
-:root { --agar: #e3e6c8; --ink: #22301f; --hypha: 52, 84, 60; --spore: #b4431f; color-scheme: light; }
+/* Colours sampled from juan.jpg: window light, cap brown, leaf green, shirt red. */
+:root { --agar: #e4edf0; --ink: #35241f; --hypha: rgba(103, 148, 113, .2); --spore: #883a4d; color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root { --agar: #16211c; --ink: #e4ead2; --hypha: 178, 208, 170; --spore: #f0935f; color-scheme: dark; }
+  :root { --agar: #231917; --ink: #e4edf0; --hypha: rgba(141, 171, 161, .14); --spore: #e58a9f; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; min-height: 100svh; background: var(--agar); color: var(--ink);
@@ -71,10 +72,10 @@ small { font-size: .9375rem; }
     else if (!running) { running = true; requestAnimationFrame(frame); }
   }
   function step() {
-    const rgb = colour('--hypha'), next = [];
+    const hypha = colour('--hypha'), next = [];
     for (const t of tips) {
       const x = t.x + Math.cos(t.a) * 2, y = t.y + Math.sin(t.a) * 2;
-      ctx.strokeStyle = `rgba(${rgb}, .42)`; ctx.lineWidth = t.w;
+      ctx.strokeStyle = hypha; ctx.lineWidth = t.w;
       ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(x, y); ctx.stroke();
       t.x = x; t.y = y; t.a += (Math.random() - .5) * .28; t.e--;
       if (t.e > 0) next.push(t);
