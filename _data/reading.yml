@@ -8,3 +8,9 @@
 #   about: "One or two sentences on what it is."
 #   thought: "What I like about it."
 #   tweet: "https://twitter.com/mycojuan/status/0000000000000000000"
+
+- title: "Network traits predict ecological strategies in fungi"
+  by: "Aguilar-Trigueros, Boddy, Rillig and Fricker, 2022, ISME Communications"
+  link: "https://doi.org/10.1038/s43705-021-00085-1"
+  about: "The authors turn images of mycelium into network graphs, then compare species by how connected, costly, efficient and damage-resistant their networks are."
+  thought: "A fascinating article intersecting microscopy and mathematics where they seek to connect physiology with ecology. They collected 10 network measurements and 5 morphological traits to generate a dataset. I like the way they constrain PCA. This is a solid advancement in fungal metrology."
