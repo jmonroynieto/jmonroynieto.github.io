@@ -1,0 +1,26 @@
+---
+layout: page
+title: Papers
+permalink: /papers/
+description: Papers by Juan Monroy-Niëto on the genomic epidemiology of fungal pathogens, with PDFs and sequence data.
+---
+<h1>Papers</h1>
+{% assign years = site.data.papers | group_by: "year" %}
+{% for year in years %}
+<h2>{{ year.name }}</h2>
+<ul class="entries">
+{% for p in year.items %}
+  <li>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.summary }}</p>
+    <p class="authors">{{ p.authors | replace: "Juan Monroy-Nieto", '<span class="me">Juan Monroy-Nieto</span>' }}. {{ p.journal }}, {{ p.year }}.</p>
+    <div class="links">
+      {% if p.pdf %}<a href="/papers/{{ p.pdf }}">PDF</a>{% endif %}
+      <a href="https://doi.org/{{ p.doi }}">{% if p.pdf %}Journal page{% else %}Journal page (subscription){% endif %}</a>
+      {% for id in p.data %}<a href="https://www.ncbi.nlm.nih.gov/bioproject/{{ id }}">Reads {{ id }}</a>{% endfor %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endfor %}
+<p class="meta">The PDFs are the published versions. They are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the <i>Rhizopus</i> paper, which is in the public domain.</p>

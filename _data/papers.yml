@@ -1,0 +1,70 @@
+# Newest first. pdf: a file in papers/, only when the licence allows hosting it.
+# data: BioProjects holding reads deposited for the paper.
+- title: Comparing genomic variant identification protocols for <i>Candida auris</i>
+  year: 2023
+  journal: Microbial Genomics
+  doi: 10.1099/mgen.0.000979
+  pdf: 2023-candida-auris-variant-calling.pdf
+  data: [PRJNA328792, PRJNA470683, PRJNA493622, PRJNA595978]
+  summary: Fourteen variant-calling pipelines were run on the same 35 isolates. They agreed on most variants and on the major clades, but differed more when separating isolates within a single outbreak.
+  authors: Xiao Li, José F. Muñoz, Lalitha Gade, Silvia Argimon, Marie-Elisabeth Bougnoux, Jolene R. Bowers, Nancy A. Chow, Isabel Cuesta, Rhys A. Farrer, Corinne Maufrais, Juan Monroy-Nieto, Dibyabhaba Pradhan, Jessie Uehling, Duong Vu, Corin A. Yeats, David M. Aanensen, Christophe d’Enfert, David M. Engelthaler, David W. Eyre, Matthew C. Fisher, Ferry Hagen, Wieland Meyer, Gagandeep Singh, Ana Alastruey-Izquierdo, Anastasia P. Litvintseva, Christina A. Cuomo
+- title: Genomic Epidemiology Linking Nonendemic Coccidioidomycosis to Travel
+  year: 2023
+  journal: Emerging Infectious Diseases
+  doi: 10.3201/eid2901.220771
+  pdf: 2023-coccidioidomycosis-travel.pdf
+  data: [PRJNA808058]
+  summary: Nineteen <i>Coccidioides</i> isolates came from patients diagnosed outside the regions where the fungus lives. Their genomes matched populations from places the patients had visited, so the infections were probably acquired while travelling.
+  authors: Juan Monroy-Nieto, Lalitha Gade, Kaitlin Benedict, Kizee A. Etienne, Anastasia P. Litvintseva, Jolene R. Bowers, David M. Engelthaler, Nancy A. Chow
+- title: One health genomic surveillance and response to a university-based outbreak of the SARS-CoV-2 Delta AY.25 lineage, Arizona, 2021
+  year: 2022
+  journal: PLOS ONE
+  doi: 10.1371/journal.pone.0272830
+  pdf: 2022-sars-cov-2-university-outbreak.pdf
+  summary: One mutation marked 379 genomes from an outbreak on a university campus and in the surrounding community. The same mutation was in dormitory wastewater nine days before cases were identified.
+  authors: Hayley D. Yaglom, Matthew Maurer, Brooke Collins, Jacob Hojnacki, Juan Monroy-Nieto, Jolene R. Bowers, Samuel Packard, Daryn E. Erickson, Zachary A. Barrand, Kyle M. Simmons, Breezy N. Brock, Efrem S. Lim, Sandra Smith, Crystal M. Hepp, David M. Engelthaler
+- title: Phylogenomic Placement of American Southwest-Associated Clinical and Veterinary Isolates Expands Evidence for Distinct <i>Cryptococcus gattii</i> VGVI
+  year: 2022
+  journal: Microorganisms
+  doi: 10.3390/microorganisms10081681
+  pdf: 2022-cryptococcus-gattii-vgvi.pdf
+  data: [PRJNA826887]
+  summary: VGVI was a lineage known from isolates collected in Mexico in the 1960s. Five newer isolates from the southwestern United States and Argentina belong to it too, which makes it a group that still causes disease.
+  authors: Juan Monroy-Nieto, Jolene R. Bowers, Parker Montfort, Guillermo Adame, Constanza Giselle Taverna, Hayley Yaglom, Jane E. Sykes, Shane Brady, A. Brian Mochon, Wieland Meyer, Kenneth Komatsu, David M. Engelthaler
+- title: Molecular type distribution and fluconazole susceptibility of clinical <i>Cryptococcus gattii</i> isolates from South African laboratory-based surveillance, 2005–2013
+  year: 2022
+  journal: PLOS Neglected Tropical Diseases
+  doi: 10.1371/journal.pntd.0010448
+  pdf: 2022-cryptococcus-gattii-south-africa.pdf
+  data: [PRJNA804139]
+  summary: Of 146 patient isolates, 101 belonged to molecular type VGIV. Their genomes were highly diverse, apart from two small clusters of close relatives; one cluster came only from patients in Mpumalanga Province.
+  authors: Serisha D. Naicker, Carolina Firacative, Erika van Schalkwyk, Tsidiso G. Maphanga, Juan Monroy-Nieto, Jolene R. Bowers, David M. Engelthaler, Wieland Meyer, Nelesh P. Govender
+- title: Genotype, Antifungal Susceptibility, and Virulence of Clinical South African <i>Cryptococcus neoformans</i> Strains from National Surveillance, 2005–2009
+  year: 2021
+  journal: Journal of Fungi
+  doi: 10.3390/jof7050338
+  pdf: 2021-cryptococcus-neoformans-south-africa.pdf
+  summary: Of 251 patient isolates, 206 were molecular type VNI, and fluconazole susceptibility did not differ between types. Fifteen isolates of the rarer type VNB were less virulent in moth larvae than the reference strain.
+  authors: Serisha D. Naicker, Rindidzani E. Magobo, Tsidiso G. Maphanga, Carolina Firacative, Erika van Schalkwyk, Juan Monroy-Nieto, Jolene R. Bowers, David M. Engelthaler, Liliwe Shuping, Wieland Meyer, Nelesh P. Govender
+- title: <i>Rhizopus microsporus</i> Infections Associated with Surgical Procedures, Argentina, 2006–2014
+  year: 2020
+  journal: Emerging Infectious Diseases
+  doi: 10.3201/eid2605.191045
+  pdf: 2020-rhizopus-argentina.pdf
+  data: [PRJNA526061]
+  summary: An unusual number of surgery patients in Argentina had <i>Rhizopus</i> infections. Most of the isolates were too different from each other to support a shared source or spread between patients.
+  authors: Jolene R. Bowers, Juan Monroy-Nieto, Lalitha Gade, Jason Travis, Nicolás Refojo, Ruben Abrantes, Jorge Santander, Chris French, María Cecilia Dignani, Alejandra Hevia, Chandler C. Roe, Darrin Lemmer, Shawn R. Lockhart, Tom Chiller, Anastasia P. Litvintseva, Liliana Clara, David M. Engelthaler
+- title: A unique multidrug-resistant clonal <i>Trichophyton</i> population distinct from <i>Trichophyton mentagrophytes</i>/<i>Trichophyton interdigitale</i> complex causing an ongoing alarming dermatophytosis outbreak in India&#58; Genomic insights and resistance profile
+  year: 2019
+  journal: Fungal Genetics and Biology
+  doi: 10.1016/j.fgb.2019.103266
+  summary: The <i>Trichophyton</i> behind a wave of hard-to-treat skin infections in North India is a single clone, with at most 42 single-letter differences between any two genomes. Terbinafine failed against 36% of isolates in the laboratory, and fluconazole against 39.5%.
+  authors: Ashutosh Kumar Singh, Aradhana Masih, Juan Monroy-Nieto, Pradeep Kumar Singh, Jolene R. Bowers, Jason Travis, Ananta Khurana, David M. Engelthaler, Jacques F. Meis, Anuradha Chowdhary
+- title: Jet-Setting Koalas Spread <i>Cryptococcus gattii</i> VGII in Australia
+  year: 2019
+  journal: mSphere
+  doi: 10.1128/msphere.00216-19
+  pdf: 2019-koalas-cryptococcus-gattii.pdf
+  data: [PRJNA524387]
+  summary: Captive koalas in eastern Australia fell ill with a fungus usually found in the west and north. Genomes and transfer records point to a koala moved from Western Australia, with later transfers between parks spreading it further.
+  authors: Laura J. Schmertmann, Patrizia Danesi, Juan Monroy-Nieto, Jolene R. Bowers, David M. Engelthaler, Richard Malik, Wieland Meyer, Mark B. Krockenberger

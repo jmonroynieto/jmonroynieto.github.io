@@ -1,0 +1,11 @@
+/* Shared by every page: font, colours, links. */
+@font-face { font-family: Calistoga; src: url(calistoga.woff2) format("woff2"); font-display: swap; }
+/* Colours sampled from juan.jpg: window light, cap brown, leaf green, shirt red. */
+:root { --agar: #e4edf0; --ink: #35241f; --soft: #65524b; --hypha: rgba(103, 148, 113, .2); --spore: #883a4d; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --agar: #231917; --ink: #e4edf0; --soft: #b3bfc1; --hypha: rgba(141, 171, 161, .14); --spore: #e58a9f; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+a { color: inherit; text-decoration-color: var(--spore); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+a:hover { color: var(--spore); }
+a:focus-visible { outline: 2px solid var(--spore); outline-offset: 4px; }

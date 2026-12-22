@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | strip_html }} · {{ site.title }}</title>
+{% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="preload" href="/calistoga.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header><a href="/"><img src="/juan.jpg" width="48" height="48" alt="">{{ site.title }}</a></header>
+<main>
+{{ content }}
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Reading pages: papers and blog. */
+body { margin: 0 auto; max-width: 46rem; padding: 1.5rem 1.25rem 5rem; background: var(--agar); color: var(--ink);
+  font: 1.125rem/1.6 "Avenir Next", Avenir, "Segoe UI", Ubuntu, Cantarell, sans-serif; }
+header a { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font: 400 1.25rem Calistoga, Georgia, serif; }
+header img { border-radius: 50%; }
+h1, h2, h3 { font-family: Calistoga, Georgia, serif; font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 3rem 0 .75rem; }
+h2 { font-size: 1.75rem; margin: 3rem 0 1rem; }
+h3 { font-size: 1.25rem; margin: 0 0 .4rem; }
+p { margin: 0 0 1rem; }
+.meta { color: var(--soft); font-size: 1rem; }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries > li { margin: 0 0 2.25rem; }
+.entries p { margin: 0 0 .4rem; }
+.authors { color: var(--soft); font-size: .9375rem; line-height: 1.45; }
+.me { color: var(--ink); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.links a { padding: .3rem 0; font-weight: 600; }
+img { max-width: 100%; height: auto; }
+figure { margin: 2rem 0; }
+figcaption, blockquote { color: var(--soft); }
+blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--spore); }
+pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--soft); border-radius: .5rem; font-size: .9375rem; line-height: 1.45; }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; }
+th, td { padding: .4rem .9rem .4rem 0; text-align: left; border-bottom: 1px solid var(--soft); }
