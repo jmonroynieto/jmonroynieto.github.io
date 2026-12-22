@@ -1,0 +1,10 @@
+# "Currently reading", a sideways scroll from the title. It stays hidden while this file has no entries.
+# Copy the block below, remove the "# " from each line, and fill it in.
+# tweet: the address of your tweet. thought: the same words, shown until the tweet loads or if it is blocked.
+#
+# - title: "Title of the book or paper"
+#   by: "Author, year"
+#   link: "https://example.org/"
+#   about: "One or two sentences on what it is."
+#   thought: "What I like about it."
+#   tweet: "https://twitter.com/mycojuan/status/0000000000000000000"

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,32 +11,63 @@
 <link rel="preload" href="calistoga.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
-body { margin: 0; min-height: 100vh; min-height: 100svh; background: var(--agar); color: var(--ink);
-  font: 1.125rem/1.5 "Avenir Next", Avenir, "Segoe UI", Ubuntu, Cantarell, sans-serif;
-  display: grid; align-content: center; align-items: center; gap: 2rem 4rem; padding: 2rem clamp(1.25rem, 8vw, 7rem); }
-@media (min-width: 801px) { body { grid-template-columns: minmax(0, 1fr) auto; } #photo { order: 1; margin-right: 4vw; } }
-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+/* Scrolling down snaps from the first screen to the papers.
+   Scrolling sideways on the first screen snaps from the title through the reading list. */
+html { scroll-snap-type: y mandatory; }
+#top, #papers { scroll-snap-align: start; }
+#top { position: relative; }
+#across { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+#title, #reading, .book { scroll-snap-align: start; }
+@media (prefers-reduced-motion: no-preference) { html, #across { scroll-behavior: smooth; } }
+#title { flex: 0 0 100%; position: relative; min-height: 100vh; min-height: 100svh; line-height: 1.5;
+  display: grid; align-content: center; align-items: center; gap: 2rem 4rem; padding: 5rem clamp(1.25rem, 8vw, 7rem); }
+@media (min-width: 801px) { #title { grid-template-columns: minmax(0, 1fr) auto; } #photo { order: 1; margin-right: 4vw; } }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #photo { position: relative; display: block; width: clamp(9rem, 24vw, 18rem); height: auto; aspect-ratio: 1; border-radius: 50%; }
-main { position: relative; max-width: 34rem; pointer-events: none; }
-h1 { font: 400 clamp(2.5rem, 7vw, 4.75rem)/1.05 Calistoga, Georgia, serif;
-  margin: 0 0 .75rem; text-wrap: balance; }
-p { font: 400 1.5rem/1.3 Calistoga, Georgia, serif; margin: 0 0 1.75rem; }
-ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4rem 0; }
+#card { position: relative; max-width: 34rem; pointer-events: none; }
+#card h1 { font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.05; margin: 0 0 .75rem; }
+#card p { font: 400 1.5rem/1.3 Calistoga, Georgia, serif; margin: 0 0 1.75rem; }
+#card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+#card a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4rem 0; }
 #orcid { position: absolute; top: 1.25rem; right: clamp(1.25rem, 3vw, 2.5rem); display: flex; align-items: center; gap: .5rem;
-  padding: .5rem .9rem .5rem .5rem; border: 2px solid; border-radius: 99px; background: var(--agar); text-decoration: none; }
+  padding: .5rem .9rem .5rem .5rem; border: 2px solid; border-radius: 99px; background: var(--agar); text-decoration: none; font-weight: 600; }
 #orcid img { display: block; }
+#more { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); padding: .5rem 1rem; text-align: center;
+  font: 400 1.125rem/1.2 Calistoga, Georgia, serif; text-decoration: none; }
+#more svg { display: block; margin: .3rem auto 0; stroke: var(--spore); }
+#sideways { position: absolute; bottom: 1rem; right: clamp(.5rem, 3vw, 2.5rem); padding: .5rem; display: flex; align-items: center; gap: .6rem;
+  font: 400 1.125rem/1.2 Calistoga, Georgia, serif; text-decoration: none; }
+#sideways svg, #reading button svg { stroke: var(--spore); }
+@media (max-width: 800px) { #more { left: clamp(.5rem, 3vw, 2.5rem); transform: none; } }
+#reading { --edge: clamp(1.25rem, 8vw, 7rem); flex: 0 0 auto; min-width: 100%; padding: 2rem var(--edge) 5.5rem; }
+#reading header { position: sticky; left: var(--edge); width: max-content; display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.25rem); margin: 0 0 1.25rem; }
+#reading h2 { font-size: clamp(1.5rem, 5vw, 3.25rem); margin: 0; }
+#reading button { background: none; border: 2px solid; border-radius: 50%; width: 2.75rem; height: 2.75rem; padding: 0; color: inherit; cursor: pointer; }
+#reading button:disabled { opacity: .3; cursor: default; }
+#reading button:focus-visible { outline: 2px solid var(--spore); outline-offset: 3px; }
+#reading ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: start; gap: 2.5rem; }
+.book { flex: none; width: min(26rem, 100vw - 2 * var(--edge)); scroll-margin-left: var(--edge);
+  max-height: calc(100vh - 12rem); max-height: calc(100svh - 12rem); overflow-y: auto; }
+.book h3 { font-size: 1.5rem; margin: 0 0 .3rem; }
+.book p { margin: 0 0 .75rem; }
+.book blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--spore); }
+#papers { min-height: 100vh; min-height: 100svh; max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+#papers h2 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 0; }
+#papers h3 { font-size: 1.75rem; margin: 2.5rem 0 1rem; }
 </style>
 </head>
 <body>
+<main>
+<div id="top">
+<div id="across">
+<section id="title">
 <canvas id="dish" aria-hidden="true"></canvas>
 <a id="orcid" href="https://orcid.org/0000-0002-8692-1286" rel="me"><img src="orcid.svg" width="28" height="28" alt="">ORCID</a>
 <img id="photo" src="juan.jpg" width="400" height="400" alt="Juan Monroy-Niëto in a flat cap, round glasses and a dark red shirt">
-<main>
+<div id="card">
   <h1>Juan Monroy&#8209;Niëto</h1>
   <p>Mycoinformatician</p>
   <ul>
-    <li><a href="/papers/">Papers</a></li>
     <li><a href="https://scholar.google.com/citations?user=Pdj9y0YAAAAJ&amp;hl=en">Google Scholar</a></li>
     <li><a href="https://www.researchgate.net/profile/Juan_Monroy-Nieto">ResearchGate</a></li>
     <li><a href="https://github.com/jmonroynieto">GitHub</a></li>
@@ -42,6 +75,54 @@ a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4re
     <li><a href="https://twitter.com/mycojuan">Twitter</a></li>
     <li><a href="https://instagram.com/minombreespollo">Instagram</a></li>
   </ul>
+</div>
+{% if site.data.reading.size > 0 %}<a id="sideways" href="#reading">Currently reading<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h18M14 2l6 5-6 5"/></svg></a>{% endif %}
+</section>
+{% if site.data.reading.size > 0 %}
+<section id="reading">
+  <header>
+    <h2>Currently reading</h2>
+    <button type="button" id="back" aria-label="Back"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H2M8 2L2 7l6 5"/></svg></button>
+    <button type="button" id="next" aria-label="Next"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h18M14 2l6 5-6 5"/></svg></button>
+  </header>
+  <ul>
+  {% for b in site.data.reading %}
+    <li class="book">
+      <h3><a href="{{ b.link }}">{{ b.title }}</a></h3>
+      <p class="meta">{{ b.by }}</p>
+      <p>{{ b.about }}</p>
+      {% if b.tweet %}<blockquote class="twitter-tweet" data-dnt="true" data-conversation="none">{% if b.thought %}<p>{{ b.thought }}</p>{% endif %}<a href="{{ b.tweet | replace: '//x.com/', '//twitter.com/' }}">Join in on Twitter</a></blockquote>
+      {% elsif b.thought %}<blockquote>{{ b.thought }}</blockquote>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+</div>
+<a id="more" href="#papers">Papers<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l9 8 9-8"/></svg></a>
+</div>
+<section id="papers">
+<h2>Papers</h2>
+{% assign years = site.data.papers | group_by: "year" %}
+{% for year in years %}
+<h3>{{ year.name }}</h3>
+<ul class="entries">
+{% for p in year.items %}
+  <li>
+    <h4>{{ p.title }}</h4>
+    <p>{{ p.summary }}</p>
+    <p class="authors">{{ p.authors | replace: "Juan Monroy-Nieto", '<span class="me">Juan Monroy-Nieto</span>' }}. {{ p.journal }}, {{ p.year }}.</p>
+    <div class="links">
+      {% if p.pdf %}<a href="/papers/{{ p.pdf }}">PDF</a>{% endif %}
+      <a href="https://doi.org/{{ p.doi }}">{% if p.pdf %}Journal page{% else %}Journal page (subscription){% endif %}</a>
+      {% for id in p.data %}<a href="https://www.ncbi.nlm.nih.gov/bioproject/{{ id }}">Reads {{ id }}</a>{% endfor %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endfor %}
+<p class="meta">The PDFs are the published versions. They are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the <i>Rhizopus</i> paper, which is in the public domain.</p>
+</section>
 </main>
 <script>
 // Each spore grows, at random, into one of two things:
@@ -51,7 +132,7 @@ a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4re
   const canvas = document.getElementById('dish'), ctx = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MAX_TIPS = 500;
-  let tips = [], running = false, width = 0;
+  let tips = [], running = false, width = 0, height = 0;
   const colour = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
   function spore(x, y, size = 1) {
@@ -118,19 +199,42 @@ a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4re
   }
   function plate() {
     const r = devicePixelRatio || 1;
-    width = innerWidth; tips = [];
-    canvas.width = innerWidth * r; canvas.height = innerHeight * r;
+    width = canvas.clientWidth; height = canvas.clientHeight; tips = [];
+    canvas.width = width * r; canvas.height = height * r;
     ctx.setTransform(r, 0, 0, r, 0, 0);
     // The first spore grows out from behind the photo.
-    const p = document.getElementById('photo').getBoundingClientRect();
-    spore(p.left + p.width / 2, p.top + p.height / 2, innerWidth > 800 ? 1.3 : .7);
+    const p = document.getElementById('photo').getBoundingClientRect(), c = canvas.getBoundingClientRect();
+    spore(p.left - c.left + p.width / 2, p.top - c.top + p.height / 2, innerWidth > 800 ? 1.3 : .7);
   }
-  canvas.addEventListener('click', e => spore(e.clientX, e.clientY, .7));
-  // Phones resize the window when the address bar hides; only a new width needs a new plate.
-  addEventListener('resize', () => { if (innerWidth !== width) plate(); });
+  canvas.addEventListener('click', e => spore(e.offsetX, e.offsetY, .7));
+  // Phones resize the window when the address bar hides; that leaves the canvas as it was, so keep the plate.
+  addEventListener('resize', () => { if (canvas.clientWidth !== width || canvas.clientHeight !== height) plate(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', plate);
   plate();
 })();
 </script>
+{% if site.data.reading.size > 0 %}
+<script>
+(() => {
+  const across = document.getElementById('across'), back = document.getElementById('back'), next = document.getElementById('next');
+  const books = [...document.querySelectorAll('.book')];
+  const move = way => across.scrollBy({ left: way * (books[0].offsetWidth + 40) });
+  back.onclick = () => across.scrollLeft < across.clientWidth + 20 ? across.scrollTo({ left: 0 }) : move(-1);
+  next.onclick = () => move(1);
+  const ends = () => { next.disabled = across.scrollLeft + across.clientWidth > across.scrollWidth - 5; };
+  across.addEventListener('scroll', ends); addEventListener('resize', ends); ends();
+  // Twitter's script loads only once someone reaches the reading list. Without it, the thought stays as plain text.
+  const tweets = document.querySelectorAll('.twitter-tweet');
+  if (!tweets.length) return;
+  if (matchMedia('(prefers-color-scheme: dark)').matches) tweets.forEach(t => t.dataset.theme = 'dark');
+  new IntersectionObserver((seen, watch) => {
+    if (!seen.some(e => e.intersectionRatio >= .1)) return;
+    watch.disconnect();
+    const s = document.createElement('script'); s.src = 'https://platform.twitter.com/widgets.js'; s.async = true;
+    document.body.append(s);
+  }, { root: across, threshold: .1 }).observe(books[0]);
+})();
+</script>
+{% endif %}
 </body>
 </html>
