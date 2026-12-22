@@ -44,7 +44,9 @@ a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4re
   </ul>
 </main>
 <script>
-// A small colony: each tip wanders, sometimes branches, and stops when its energy runs out.
+// Each spore grows, at random, into one of two things:
+// a colony, whose tips wander, sometimes branch, and stop when their energy runs out;
+// or a circular dendrogram, a random tree with its root at the spore and its leaves on a ring.
 (() => {
   const canvas = document.getElementById('dish'), ctx = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,15 +57,51 @@ a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4re
   function spore(x, y, size = 1) {
     ctx.fillStyle = colour('--spore');
     ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
+    if (Math.random() < .5) colony(x, y, size); else dendrogram(x, y, size);
+    if (still) { while (tips.length) step(); }
+    else if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  function colony(x, y, size) {
     const n = 9, turn = Math.random() * 6.28;
     for (let i = 0; i < n; i++)
       tips.push({ x, y, a: turn + i * 6.28 / n, e: size * (170 + Math.random() * 130), w: 1.7 });
-    if (still) { while (tips.length) step(); }
-    else if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  function dendrogram(x, y, size) {
+    const ring = size * (260 + Math.random() * 120), leaves = Math.round(ring / 7);
+    const turn = Math.random() * 6.28, slot = 2 * Math.PI / leaves;
+    // A clade holds leaves lo to hi - 1. Its angle is midway between its two children.
+    const clade = (lo, hi, from) => {
+      if (hi - lo === 1) return { a: turn + lo * slot, r: ring, kids: [] };
+      const r = from + (ring - from) * (.12 + Math.random() * .4);
+      const cut = lo + 1 + Math.floor(Math.random() * (hi - lo - 1));
+      const kids = [clade(lo, cut, r), clade(cut, hi, r)];
+      return { a: (kids[0].a + kids[1].a) / 2, r, kids };
+    };
+    const third = Math.round(leaves / 3);
+    for (const [lo, hi] of [[0, third], [third, 2 * third], [2 * third, leaves]])
+      tips.push({ x, y, r: 0, clade: clade(lo, hi, 0) });
+  }
+  // A dendrogram tip runs outward to its split, then around the arc to one child.
+  function stepBranch(t, next) {
+    ctx.lineWidth = 1.4; ctx.beginPath();
+    if (t.arc === undefined) {
+      const r = Math.min(t.r + 2, t.clade.r), cos = Math.cos(t.clade.a), sin = Math.sin(t.clade.a);
+      ctx.moveTo(t.x + cos * t.r, t.y + sin * t.r); ctx.lineTo(t.x + cos * r, t.y + sin * r);
+      t.r = r;
+      if (r < t.clade.r) next.push(t);
+      else for (const kid of t.clade.kids) next.push({ x: t.x, y: t.y, r, clade: kid, arc: t.clade.a });
+    } else {
+      const left = t.clade.a - t.arc, turn = Math.sign(left) * Math.min(Math.abs(left), 3 / t.r);
+      ctx.arc(t.x, t.y, t.r, t.arc, t.arc + turn, turn < 0);
+      t.arc = turn === left ? undefined : t.arc + turn;
+      next.push(t);
+    }
+    ctx.stroke();
   }
   function step() {
     const hypha = colour('--hypha'), next = [];
     for (const t of tips) {
+      if (t.clade) { ctx.strokeStyle = hypha; stepBranch(t, next); continue; }
       const x = t.x + Math.cos(t.a) * 2, y = t.y + Math.sin(t.a) * 2;
       ctx.strokeStyle = hypha; ctx.lineWidth = t.w;
       ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(x, y); ctx.stroke();
@@ -83,7 +121,7 @@ a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4re
     width = innerWidth; tips = [];
     canvas.width = innerWidth * r; canvas.height = innerHeight * r;
     ctx.setTransform(r, 0, 0, r, 0, 0);
-    // The first colony grows out from behind the photo.
+    // The first spore grows out from behind the photo.
     const p = document.getElementById('photo').getBoundingClientRect();
     spore(p.left + p.width / 2, p.top + p.height / 2, innerWidth > 800 ? 1.3 : .7);
   }
