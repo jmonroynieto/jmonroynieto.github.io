@@ -9,6 +9,7 @@
 <meta name="description" content="Juan Monroy-Niëto, mycoinformatician.">
 <link rel="canonical" href="https://jmonroynieto.science/">
 <link rel="preload" href="calistoga.woff2" as="font" type="font/woff2" crossorigin>
+{% include theme.html %}
 <link rel="stylesheet" href="site.css">
 <style>
 /* Scrolling down snaps from the first screen to the papers.
@@ -28,8 +29,16 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #card h1 { font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.05; margin: 0 0 .75rem; }
 #card p { font: 400 1.5rem/1.3 Calistoga, Georgia, serif; margin: 0 0 1.75rem; }
 #card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-#card a { pointer-events: auto; font-weight: 600; display: inline-block; padding: .4rem 0; }
-#orcid { position: absolute; top: 1.25rem; right: clamp(1.25rem, 3vw, 2.5rem); display: flex; align-items: center; gap: .5rem;
+#card a { pointer-events: auto; font-weight: 600; display: inline-flex; align-items: center; gap: .5rem; padding: .4rem 0; }
+/* Icons from Simple Icons (simpleicons.org), CC0. */
+.icon { flex: none; width: 1.2em; height: 1.2em; fill: var(--spore); }
+#corner { position: absolute; top: 1.25rem; right: clamp(1.25rem, 3vw, 2.5rem); display: flex; gap: .6rem; }
+#theme { width: 3rem; padding: 0; display: grid; place-items: center; border: 2px solid; border-radius: 99px; background: var(--agar); color: inherit; cursor: pointer; }
+#theme[hidden], #theme[data-now="light"] .sun, #theme[data-now="dark"] .moon { display: none; }
+#theme:hover { color: var(--spore); }
+#theme:focus-visible { outline: 2px solid var(--spore); outline-offset: 4px; }
+#theme svg { stroke: var(--spore); }
+#orcid { display: flex; align-items: center; gap: .5rem;
   padding: .5rem .9rem .5rem .5rem; border: 2px solid; border-radius: 99px; background: var(--agar); text-decoration: none; font-weight: 600; }
 #orcid img { display: block; }
 #more { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); padding: .5rem 1rem; text-align: center;
@@ -69,18 +78,23 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 <div id="across">
 <section id="title">
 <canvas id="dish" aria-hidden="true"></canvas>
+<div id="corner">
+<button type="button" id="theme" hidden>
+  <svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+  <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
 <a id="orcid" href="https://orcid.org/0000-0002-8692-1286" rel="me"><img src="orcid.svg" width="28" height="28" alt="">ORCID</a>
+</div>
 <img id="photo" src="juan.jpg" width="400" height="400" alt="Juan Monroy-Niëto in a flat cap, round glasses and a dark red shirt">
 <div id="card">
   <h1>Juan Monroy&#8209;Niëto</h1>
   <p>Mycoinformatician</p>
   <ul>
-    <li><a href="https://scholar.google.com/citations?user=Pdj9y0YAAAAJ&amp;hl=en">Google Scholar</a></li>
-    <li><a href="https://www.researchgate.net/profile/Juan_Monroy-Nieto">ResearchGate</a></li>
-    <li><a href="https://github.com/jmonroynieto">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/juan-monroy-nieto-129839132/">LinkedIn</a></li>
-    <li><a href="https://twitter.com/mycojuan">Twitter</a></li>
-    <li><a href="https://instagram.com/minombreespollo">Instagram</a></li>
+    <li><a href="https://scholar.google.com/citations?user=Pdj9y0YAAAAJ&amp;hl=en">{% include icons/googlescholar.svg %}Google Scholar</a></li>
+    <li><a href="https://www.researchgate.net/profile/Juan_Monroy-Nieto">{% include icons/researchgate.svg %}ResearchGate</a></li>
+    <li><a href="https://github.com/jmonroynieto">{% include icons/github.svg %}GitHub</a></li>
+    <li><a href="https://twitter.com/mycojuan">{% include icons/twitter.svg %}Twitter</a></li>
+    <li><a href="https://instagram.com/minombreespollo">{% include icons/instagram.svg %}Instagram</a></li>
   </ul>
 </div>
 {% if site.data.reading.size > 0 %}<a id="sideways" href="#reading">Currently reading<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h18M14 2l6 5-6 5"/></svg></a>{% endif %}
@@ -216,8 +230,33 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   canvas.addEventListener('click', e => spore(e.offsetX, e.offsetY, .7));
   // Phones resize the window when the address bar hides; that leaves the canvas as it was, so keep the plate.
   addEventListener('resize', () => { if (canvas.clientWidth !== width || canvas.clientHeight !== height) plate(); });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', plate);
+  addEventListener('themechange', plate);
   plate();
+})();
+</script>
+<script>
+// The button switches between light and dark. Picking the theme the system already uses
+// forgets the choice, so the page follows the system again.
+(() => {
+  const button = document.getElementById('theme'), root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const systemTheme = () => system.matches ? 'dark' : 'light';
+  function show() {
+    const now = root.dataset.theme || systemTheme(), changed = button.dataset.now && button.dataset.now !== now;
+    button.dataset.now = now;
+    button.title = now === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    button.setAttribute('aria-label', button.title);
+    if (changed) dispatchEvent(new Event('themechange'));
+  }
+  button.onclick = () => {
+    const pick = button.dataset.now === 'dark' ? 'light' : 'dark';
+    if (pick === systemTheme()) delete root.dataset.theme; else root.dataset.theme = pick;
+    try { if (root.dataset.theme) localStorage.setItem('theme', pick); else localStorage.removeItem('theme'); } catch {}
+    show();
+  };
+  system.addEventListener('change', show);
+  button.hidden = false;
+  show();
 })();
 </script>
 {% if site.data.reading.size > 0 %}
@@ -233,10 +272,10 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   // Twitter's script loads only once someone reaches the reading list. Without it, the thought stays as plain text.
   const tweets = document.querySelectorAll('.twitter-tweet');
   if (!tweets.length) return;
-  if (matchMedia('(prefers-color-scheme: dark)').matches) tweets.forEach(t => t.dataset.theme = 'dark');
   new IntersectionObserver((seen, watch) => {
     if (!seen.some(e => e.intersectionRatio >= .1)) return;
     watch.disconnect();
+    if (document.getElementById('theme').dataset.now === 'dark') tweets.forEach(t => t.dataset.theme = 'dark');
     const s = document.createElement('script'); s.src = 'https://platform.twitter.com/widgets.js'; s.async = true;
     document.body.append(s);
   }, { root: across, threshold: .1 }).observe(books[0]);
