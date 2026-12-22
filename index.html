@@ -1,26 +1,108 @@
-This site is under contruction
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Monroy-Niëto</title>
+<meta name="description" content="Juan Monroy-Niëto, mycoinformatician.">
+<link rel="canonical" href="https://jmonroynieto.science/">
+<link rel="preload" href="calistoga.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Calistoga; src: url(calistoga.woff2) format("woff2"); font-display: swap; }
+:root { --agar: #e3e6c8; --ink: #22301f; --hypha: 52, 84, 60; --spore: #b4431f; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --agar: #16211c; --ink: #e4ead2; --hypha: 178, 208, 170; --spore: #f0935f; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; background: var(--agar); color: var(--ink);
+  font: 1.125rem/1.5 "Avenir Next", Avenir, "Segoe UI", Ubuntu, Cantarell, sans-serif;
+  display: grid; align-content: center; align-items: center; gap: 2rem 4rem; padding: 2rem clamp(1.25rem, 8vw, 7rem); }
+@media (min-width: 801px) { body { grid-template-columns: minmax(0, 1fr) auto; } #photo { order: 1; margin-right: 4vw; } }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+#photo { position: relative; display: block; width: clamp(9rem, 24vw, 18rem); height: auto; aspect-ratio: 1; border-radius: 50%; }
+main { position: relative; max-width: 34rem; pointer-events: none; }
+h1 { font: 400 clamp(2.5rem, 7vw, 4.75rem)/1.05 Calistoga, Georgia, serif;
+  margin: 0 0 .75rem; text-wrap: balance; }
+p { font: 400 1.5rem/1.3 Calistoga, Georgia, serif; margin: 0 0 1.75rem; }
+ul { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+a { pointer-events: auto; color: inherit; font-weight: 600; display: inline-block; padding: .4rem 0;
+  text-decoration-color: var(--spore); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+a:hover { color: var(--spore); }
+a:focus-visible { outline: 2px solid var(--spore); outline-offset: 4px; }
+#orcid { position: absolute; top: 1.25rem; right: clamp(1.25rem, 3vw, 2.5rem); display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .9rem .5rem .5rem; border: 2px solid; border-radius: 99px; background: var(--agar); text-decoration: none; }
+#orcid img { display: block; }
+small { font-size: .9375rem; }
+</style>
+</head>
+<body>
+<canvas id="dish" aria-hidden="true"></canvas>
+<a id="orcid" href="https://orcid.org/0000-0002-8692-1286" rel="me"><img src="orcid.svg" width="28" height="28" alt="">ORCID</a>
+<img id="photo" src="juan.jpg" width="400" height="400" alt="Juan Monroy-Niëto in a flat cap, round glasses and a dark red shirt">
+<main>
+  <h1>Juan Monroy&#8209;Niëto</h1>
+  <p>Mycoinformatician</p>
+  <ul>
+    <li><a href="https://scholar.google.com/citations?user=Pdj9y0YAAAAJ&amp;hl=en">Google Scholar</a></li>
+    <li><a href="https://www.researchgate.net/profile/Juan_Monroy-Nieto">ResearchGate</a></li>
+    <li><a href="https://github.com/jmonroynieto">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/juan-monroy-nieto-129839132/">LinkedIn</a></li>
+    <li><a href="https://twitter.com/mycojuan">Twitter</a></li>
+    <li><a href="https://instagram.com/minombreespollo">Instagram</a></li>
+  </ul>
+  <small>Click an empty spot to drop a spore.</small>
+</main>
+<script>
+// A small colony: each tip wanders, sometimes branches, and stops when its energy runs out.
+(() => {
+  const canvas = document.getElementById('dish'), ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MAX_TIPS = 500;
+  let tips = [], running = false, width = 0;
+  const colour = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-
-In the meantime find me:
-
-<table>
-<tbody>
-<tr>
-<th><a
-href="http://scholar.google.com/citations?user=Pdj9y0YAAAAJ&hl=en"
-target="_blank" rel="noopener"> G. Scholar</a></th>
-<th><strong> <a href="https://twitter.com/mycojuan"
-target="_blank" rel="noopener">Twitter</a></strong></th>
-<th><strong> <a href="https://github.com/jmonroynieto"
-target="_blank" rel="noopener">GitHub</a></strong></th>
-</tr>
-<tr>
-<td><a href="https://www.researchgate.net/profile/Juan_Monroy-Nieto"
-target="_blank" rel="noopener"><strong> ResearchGate</strong></a></td>
-<td><strong><strong> <a href="http://instagram.com/minombreespollo"
-target="_blank" rel="noopener">Instagram</a> </strong></td>
-<td><strong> <a href="https://www.linkedin.com/in/juan-monroy-nieto-129839132/"
-target="_blank" rel="noopener">LinkedIn</a></strong></td>
-</tr>
-</tbody>
-</table>
+  function spore(x, y, size = 1) {
+    ctx.fillStyle = colour('--spore');
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
+    const n = 9, turn = Math.random() * 6.28;
+    for (let i = 0; i < n; i++)
+      tips.push({ x, y, a: turn + i * 6.28 / n, e: size * (170 + Math.random() * 130), w: 1.7 });
+    if (still) { while (tips.length) step(); }
+    else if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  function step() {
+    const rgb = colour('--hypha'), next = [];
+    for (const t of tips) {
+      const x = t.x + Math.cos(t.a) * 2, y = t.y + Math.sin(t.a) * 2;
+      ctx.strokeStyle = `rgba(${rgb}, .42)`; ctx.lineWidth = t.w;
+      ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(x, y); ctx.stroke();
+      t.x = x; t.y = y; t.a += (Math.random() - .5) * .28; t.e--;
+      if (t.e > 0) next.push(t);
+      if (t.e > 30 && Math.random() < .013 && tips.length + next.length < MAX_TIPS)
+        next.push({ x, y, a: t.a + (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .5), e: t.e * .75, w: Math.max(.6, t.w * .8) });
+    }
+    tips = next;
+  }
+  function frame() {
+    step();
+    if (tips.length) requestAnimationFrame(frame); else running = false;
+  }
+  function plate() {
+    const r = devicePixelRatio || 1;
+    width = innerWidth; tips = [];
+    canvas.width = innerWidth * r; canvas.height = innerHeight * r;
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    // The first colony grows out from behind the photo.
+    const p = document.getElementById('photo').getBoundingClientRect();
+    spore(p.left + p.width / 2, p.top + p.height / 2, innerWidth > 800 ? 1.3 : .7);
+  }
+  canvas.addEventListener('click', e => spore(e.clientX, e.clientY, .7));
+  // Phones resize the window when the address bar hides; only a new width needs a new plate.
+  addEventListener('resize', () => { if (innerWidth !== width) plate(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', plate);
+  plate();
+})();
+</script>
+<noscript><style>small { display: none; }</style></noscript>
+</body>
+</html>
